@@ -919,6 +919,7 @@ const LINK_RULES = [
     suspect: "oh",
     stamp: "추궁",
     kind: "contradiction",
+    typeHints: ["진술 대조", "시간 공백"],
   },
   {
     id: "T1",
@@ -927,6 +928,7 @@ const LINK_RULES = [
     body: "발자국은 뒷문으로 향했고, 보건실 학생은 두 번째 사람이 옆문으로 나갔다고 했다. 로비를 지난 사람은 한 명이 아니다.",
     kind: "insight",
     bonus: "twoShadows",
+    typeHints: ["장소·동선", "목격 진술"],
   },
   {
     id: "M2",
@@ -936,6 +938,7 @@ const LINK_RULES = [
     suspect: "oh",
     stamp: "소거",
     kind: "contradiction",
+    typeHints: ["흔적 방향", "동선 목적지"],
   },
   {
     id: "M3",
@@ -945,6 +948,7 @@ const LINK_RULES = [
     suspect: "han",
     stamp: "소거",
     kind: "contradiction",
+    typeHints: ["동기", "시간·알리바이"],
   },
   {
     id: "M3",
@@ -954,6 +958,7 @@ const LINK_RULES = [
     suspect: "han",
     stamp: "소거",
     kind: "contradiction",
+    typeHints: ["과거 동기", "시간·알리바이"],
   },
   {
     id: "T2",
@@ -961,6 +966,7 @@ const LINK_RULES = [
     title: "박솔의 열쇠에는 방울이 없다",
     body: "사무실 열쇠에는 작은 방울이 있고, 박솔의 만능키 꾸러미에는 방울이 없다.",
     kind: "insight",
+    typeHints: ["열쇠 특징", "물건 차이"],
   },
   {
     id: "M1",
@@ -970,6 +976,7 @@ const LINK_RULES = [
     suspect: "park",
     stamp: "소거",
     kind: "contradiction",
+    typeHints: ["시간대", "목격 기록"],
   },
   {
     id: "M4",
@@ -979,6 +986,7 @@ const LINK_RULES = [
     suspect: "seo",
     stamp: "파손 은폐",
     kind: "core",
+    typeHints: ["상태 변화", "시간 기록", "일정 문서"],
   },
   {
     id: "M5",
@@ -988,6 +996,7 @@ const LINK_RULES = [
     suspect: "seo",
     stamp: "핵심 근거",
     kind: "core",
+    typeHints: ["열쇠 특징", "소리 단서", "정전 상황"],
   },
   {
     id: "T3",
@@ -997,6 +1006,7 @@ const LINK_RULES = [
     suspect: "seo",
     stamp: "핵심 근거",
     kind: "core",
+    typeHints: ["비품 수량", "손의 흔적", "관리 기록"],
   },
   {
     id: "G1",
@@ -1004,8 +1014,24 @@ const LINK_RULES = [
     title: "금전 동기 소거",
     body: "소문과 달리 단면은 하얀 석고다. 황금 솔방울상은 돈보다 전통의 의미가 큰 물건이었다.",
     kind: "insight",
+    typeHints: ["소문", "재질 확인"],
   },
 ];
+
+const BOARD_CLUE_TYPE_LABELS = {
+  기본: "사건 맥락",
+  문서: "문서·기록",
+  시간: "시간·알리바이",
+  장소: "장소·동선",
+  물건: "물건·흔적",
+  진술: "진술 대조",
+  동기: "동기",
+  상태: "상태 변화",
+  관계: "관계",
+  반박: "반박 단서",
+};
+
+const BOARD_GENERIC_TYPE_HINTS = ["시간·순서", "장소·동선", "물건·흔적"];
 
 const QUESTIONS = {
   park: [
@@ -1176,6 +1202,7 @@ function createInitialState() {
     collected: [],
     visited: [],
     selectedCards: [],
+    boardFeedback: null,
     insights: [],
     solvedLinks: [],
     eliminated: [],
@@ -1216,6 +1243,10 @@ function sortByCardOrder(ids) {
   return [...ids].sort((a, b) => a.localeCompare(b, "ko"));
 }
 
+function uniqueList(list) {
+  return Array.from(new Set(list.filter(Boolean)));
+}
+
 function getSolvedLinkKey(rule) {
   return `${rule.id}:${rule.required.join("|")}`;
 }
@@ -1231,6 +1262,58 @@ function createSolvedLink(rule) {
     stamp: rule.stamp,
     kind: rule.kind,
     bonus: rule.bonus,
+  };
+}
+
+function getBoardCardTypes(ids) {
+  return uniqueList(
+    ids
+      .map((id) => CARD_INDEX[id])
+      .filter(Boolean)
+      .flatMap((card) => card.tags || [])
+      .map((tag) => BOARD_CLUE_TYPE_LABELS[tag] || tag),
+  );
+}
+
+function createBoardFeedback(selectedIds, previousFeedback) {
+  const selectedSet = new Set(selectedIds);
+  const selectedTypes = getBoardCardTypes(selectedIds);
+  const selectedTags = new Set(
+    selectedIds
+      .map((id) => CARD_INDEX[id])
+      .filter(Boolean)
+      .flatMap((card) => card.tags || []),
+  );
+
+  const rankedRules = LINK_RULES
+    .map((rule) => {
+      const directOverlap = rule.required.filter((id) => selectedSet.has(id)).length;
+      const ruleTags = new Set(
+        rule.required
+          .map((id) => CARD_INDEX[id])
+          .filter(Boolean)
+          .flatMap((card) => card.tags || []),
+      );
+      const tagOverlap = Array.from(selectedTags).filter((tag) => ruleTags.has(tag)).length;
+      return { rule, directOverlap, score: directOverlap * 10 + tagOverlap };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || b.directOverlap - a.directOverlap);
+
+  const closestRule = rankedRules[0];
+  const hasNearMiss = closestRule?.directOverlap >= 2;
+  const focusTypes = hasNearMiss
+    ? closestRule.rule.typeHints
+    : BOARD_GENERIC_TYPE_HINTS;
+
+  return {
+    missCount: (previousFeedback?.missCount || 0) + 1,
+    selectedTypes: selectedTypes.slice(0, 4),
+    focusTypes: uniqueList(focusTypes).slice(0, 3),
+    summary: hasNearMiss
+      ? "좋은 방향의 단서가 일부 들어왔지만, 아직 같은 질문을 완성할 유형이 부족합니다."
+      : "이번 조합은 하나의 질문으로 모이기보다 서로 다른 방향의 단서가 섞여 있습니다.",
+    nextCheck: "다음 시도는 시간, 동선, 물건, 진술 중 한 질문으로 묶이는지 먼저 확인하세요.",
   };
 }
 
@@ -1395,7 +1478,8 @@ function App() {
         return {
           ...prev,
           selectedCards: [],
-          toast: { type: "warn", text: "아직 연결이 부족해요. 카드의 시간, 장소, 문 방향을 다시 맞춰 보세요." },
+          boardFeedback: createBoardFeedback(prev.selectedCards, prev.boardFeedback),
+          toast: { type: "warn", text: "연결은 아직 성립하지 않아요. 보드의 단서 유형 리다이렉트를 확인하세요." },
         };
       }
 
@@ -1405,6 +1489,7 @@ function App() {
         return {
           ...prev,
           selectedCards: [],
+          boardFeedback: null,
           toast: { type: "info", text: "이미 발견한 연결입니다. 다른 증거를 이어 보세요." },
         };
       }
@@ -1420,6 +1505,7 @@ function App() {
       return {
         ...prev,
         selectedCards: [],
+        boardFeedback: null,
         insights,
         solvedLinks,
         eliminated,
@@ -2165,6 +2251,7 @@ function CorkboardView({ game, cards, visibleInsights, toggleCardSelection, requ
         </div>
         <div className="insight-stack">
           <h3><BadgeCheck size={18} /> 발견한 통찰</h3>
+          {game.boardFeedback && <BoardFeedbackPanel feedback={game.boardFeedback} />}
           {visibleInsights.length === 0 && <p className="empty-copy">아직 연결된 모순이 없습니다. 발자국, 사진, 열쇠의 차이를 먼저 맞춰 보세요.</p>}
           {visibleInsights.map((rule) => (
             <InsightCard key={rule.key || rule.id} rule={rule} />
@@ -2177,6 +2264,40 @@ function CorkboardView({ game, cards, visibleInsights, toggleCardSelection, requ
         </div>
       </div>
     </section>
+  );
+}
+
+function BoardFeedbackPanel({ feedback }) {
+  return (
+    <article className="board-feedback" aria-live="polite">
+      <div className="board-feedback__head">
+        <FileQuestion size={18} />
+        <div>
+          <span>WRONG LINK REVIEW · {feedback.missCount}</span>
+          <strong>단서 유형을 다시 맞춰 보세요</strong>
+        </div>
+      </div>
+      <p>{feedback.summary}</p>
+      {feedback.selectedTypes.length > 0 && (
+        <div className="board-feedback__row">
+          <span>이번 조합</span>
+          <div>
+            {feedback.selectedTypes.map((type) => (
+              <em key={type}>{type}</em>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="board-feedback__row focus">
+        <span>다시 읽을 유형</span>
+        <div>
+          {feedback.focusTypes.map((type) => (
+            <em key={type}>{type}</em>
+          ))}
+        </div>
+      </div>
+      <small>{feedback.nextCheck}</small>
+    </article>
   );
 }
 
@@ -3462,6 +3583,75 @@ function GlobalStyles() {
       }
       .insight-stack h3 { display: flex; gap: 8px; align-items: center; }
       .empty-copy { line-height: 1.6; color: rgba(43,37,32,.64); }
+      .board-feedback {
+        display: grid;
+        gap: 12px;
+        padding: 15px;
+        border-left: 5px solid var(--gold);
+        border-radius: 8px;
+        color: var(--ink);
+        background: rgba(255,250,240,.94);
+        box-shadow: 0 14px 26px rgba(43,37,32,.14);
+      }
+      .board-feedback__head {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .board-feedback__head svg {
+        flex: 0 0 auto;
+        color: var(--red);
+      }
+      .board-feedback__head span,
+      .board-feedback__row > span {
+        display: block;
+        color: var(--muted);
+        font: 900 11px/1.25 "D2Coding", Consolas, monospace;
+        letter-spacing: 0;
+      }
+      .board-feedback__head strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.25;
+        word-break: keep-all;
+      }
+      .board-feedback p,
+      .board-feedback small {
+        margin: 0;
+        color: #443a31;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+      .board-feedback__row {
+        display: grid;
+        gap: 7px;
+      }
+      .board-feedback__row div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-width: 0;
+      }
+      .board-feedback__row em {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        color: var(--green-deep);
+        background: rgba(31,93,74,.1);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 900;
+        line-height: 1.2;
+        word-break: keep-all;
+      }
+      .board-feedback__row.focus em {
+        color: #fffaf0;
+        background: var(--green-deep);
+      }
       .insight-card {
         position: relative;
         padding: 15px;
@@ -6185,6 +6375,34 @@ function GlobalStyles() {
 
       .insight-stack .empty-copy {
         color: rgba(242,234,216,.76);
+      }
+
+      .board-feedback {
+        border: 1px solid rgba(215,183,101,.34);
+        border-left: 5px solid var(--gold);
+        background:
+          linear-gradient(90deg, rgba(184,138,44,.18) 0 4px, transparent 4px 100%),
+          linear-gradient(180deg, #fffaf0, #eadcc2);
+      }
+
+      .board-feedback__head span,
+      .board-feedback__row > span {
+        color: #7a6040;
+      }
+
+      .board-feedback__head strong {
+        color: #171512;
+      }
+
+      .board-feedback__row em {
+        border: 1px solid rgba(31,93,74,.14);
+        background: rgba(31,93,74,.08);
+      }
+
+      .board-feedback__row.focus em {
+        border-color: rgba(16,61,49,.3);
+        color: #fffaf0;
+        background: linear-gradient(180deg, #2f775f, var(--green-deep));
       }
 
       .insight-card {
