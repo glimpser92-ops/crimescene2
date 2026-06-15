@@ -59,8 +59,18 @@ const SUSPECTS = {
     suspicion: 92,
     function: "강한 미끼",
     intro: "30년 근속. 만능키를 차고 다니며 모든 자물쇠를 관리한다.",
+    alibi: {
+      time: "15:05-15:24",
+      place: "뒤뜰 배전반",
+      claim: "정전 직후 원장 무전을 받고 배전반으로 이동했고, 15:14 생수 전표와 15:20 배달 기사 목격이 남아 있다.",
+      weakPoint: "트로피를 아끼는 태도와 만능키 때문에 의심은 크지만, 방울 소리와 시간대는 따로 확인해야 한다.",
+    },
+    conflicts: [
+      { with: "송백호 원장", label: "폐기 목록", detail: "트로피와 옛 현판이 리모델링 폐기 목록에 오른 것을 두고 전날 언성을 높였다." },
+      { with: "서다민", label: "업무 압박", detail: "새 행정 담당이 열쇠함 관리를 헷갈릴 때마다 박솔이 공개적으로 꾸짖었다." },
+    ],
     statement:
-      "정전되자마자 원장님 무전 받고 배전반으로 갔지요. 퓨즈 갈고 15시 24분에 복구했습니다. 내 30년에 이런 일은 처음이오.",
+      "15시 05분 정전되자마자 원장님 무전을 받고 뒤뜰 배전반으로 갔지요. 퓨즈를 갈고 15시 24분에 복구했습니다. 내 30년에 이런 일은 처음이오.",
   },
   oh: {
     id: "oh",
@@ -73,7 +83,17 @@ const SUSPECTS = {
     suspicion: 68,
     function: "물증 미끼",
     intro: "음식 솜씨로 유명하다. 아침 입소식 계단에서 발목을 접질려 붕대를 감았다.",
-    statement: "주방에서 계속 화채 만들었어요. 발목도 이런데 어딜 가요.",
+    alibi: {
+      time: "15:00-15:18",
+      place: "주방·뒷문",
+      claim: "간식 준비 시간 내내 주방에 있었다고 말하지만, 15:08과 15:16 사이 주방을 비운 공백이 있다.",
+      weakPoint: "발목 부상과 분홍 장갑은 강한 물증처럼 보이나 발자국의 목적지가 진열장이 아닌 뒷문 밖으로 흐른다.",
+    },
+    conflicts: [
+      { with: "한가람", label: "간식 동선", detail: "운동장 간식 수레가 늦어지자 한가람과 주방 앞에서 날카롭게 다퉜다." },
+      { with: "박솔", label: "전기 경고", detail: "박솔의 과부하 메모를 잔소리로 여겨 빙수기와 온수기를 같은 멀티탭에 꽂았다." },
+    ],
+    statement: "15시부터 화채 마무리 때문에 주방에 계속 있었어요. 발목도 이런데 정전 중에 어딜 가요.",
   },
   han: {
     id: "han",
@@ -86,8 +106,18 @@ const SUSPECTS = {
     suspicion: 76,
     function: "동기 미끼",
     intro: "공예와 레크리에이션 담당. 20년 전 이 수련원 캠프 참가자 출신이다.",
+    alibi: {
+      time: "15:00-15:21",
+      place: "운동장 조회대",
+      claim: "장기자랑 리허설과 간식 진행을 맡았고 15:07, 15:13, 15:21 사진에 연속으로 찍혔다.",
+      weakPoint: "상 제도에 대한 반감과 20년 전 실격 기억은 동기처럼 보이나 사건 시간대의 기회가 약하다.",
+    },
+    conflicts: [
+      { with: "송백호 원장", label: "상 폐지 건의", detail: "황금 솔방울상 폐지를 두고 원장에게 건의서를 냈지만 묵살당했다." },
+      { with: "오미자", label: "간식 지연", detail: "리허설 도중 간식 수레가 늦어져 학생들 앞에서 주방 운영을 지적했다." },
+    ],
     statement:
-      "전 운동장 무대에 있었어요, 80명이 봤죠. 솔직히 그 트로피 전 별로 안 좋아해요. 그래도 가져갈 이유는 없죠.",
+      "15시부터 15시 21분까지 운동장 무대와 학생들 사이에 있었어요, 80명이 봤죠. 솔직히 그 트로피 전 별로 안 좋아해요. 그래도 가져갈 이유는 없죠.",
   },
   seo: {
     id: "seo",
@@ -100,8 +130,18 @@ const SUSPECTS = {
     suspicion: 38,
     function: "정답 후보",
     intro: "입사 3개월 차 막내. 오늘 입소식 트로피 전시와 비품 입고 확인을 맡았다.",
+    alibi: {
+      time: "15:05-15:25",
+      place: "사무실",
+      claim: "정전 동안 손전등을 켜고 서류를 정리했다고 하지만 확인자는 없고, 사무실 열쇠함은 잠금이 고장 나 있었다.",
+      weakPoint: "12시대 트로피 운반, 14:55 비품 확인, 18:30 메모가 한 사람의 숨은 부담으로 이어진다.",
+    },
+    conflicts: [
+      { with: "박솔", label: "열쇠함 실수", detail: "열쇠 반납 기록을 빠뜨려 박솔에게 크게 혼난 뒤 사무실 출입을 의식하게 됐다." },
+      { with: "송백호 원장", label: "시말서 압박", detail: "지난주 비품 주문 실수 시말서 뒤라 전통 트로피 사고를 말할 용기가 없었다." },
+    ],
     statement:
-      "정전 동안 사무실에서 손전등 켜고 서류 정리했어요. 혼자였고요. 트로피가 없어졌다니… 시상식 전엔 꼭 찾아야 해요.",
+      "15시 05분부터 15시 25분 정전 동안 사무실에서 손전등 켜고 서류 정리했어요. 혼자였고요. 트로피가 없어졌다니… 시상식 전엔 꼭 찾아야 해요.",
   },
 };
 
@@ -915,7 +955,7 @@ const LINK_RULES = [
     id: "M6",
     required: ["ST-oh", "E22"],
     title: "M6 오미자의 거짓말 발각",
-    body: "오미자는 계속 주방에 있었다고 했지만, 도우미 학생들은 15:08에 주방장이 없었다고 말했다.",
+    body: "오미자는 계속 주방에 있었다고 했지만, 도우미 학생들은 15:08에 주방장이 없었다고 말했다. 거짓말의 이유는 트로피가 아니라 몰래 돌보던 누룽지를 숨기려는 마음에 가깝다.",
     suspect: "oh",
     stamp: "추궁",
     kind: "contradiction",
@@ -925,7 +965,7 @@ const LINK_RULES = [
     id: "T1",
     required: ["E05", "E06"],
     title: "두 그림자 분리",
-    body: "발자국은 뒷문으로 향했고, 보건실 학생은 두 번째 사람이 옆문으로 나갔다고 했다. 로비를 지난 사람은 한 명이 아니다.",
+    body: "발자국은 뒷문으로 향했고, 보건실 학생은 두 번째 사람이 옆문으로 나갔다고 했다. 정전의 어둠 속에서 한 줄처럼 보이던 동선이 둘로 갈라진다.",
     kind: "insight",
     bonus: "twoShadows",
     typeHints: ["장소·동선", "목격 진술"],
@@ -934,7 +974,7 @@ const LINK_RULES = [
     id: "M2",
     required: ["E05", "E21"],
     title: "M2 발자국의 목적지",
-    body: "흰 발자국은 진열장이 아니라 뒷문 밖 화단으로 이어진다. 오미자가 말하지 않은 것은 트로피가 아니라 누룽지에게 밥을 주러 나간 일이었다.",
+    body: "흰 발자국은 진열장이 아니라 뒷문 밖 화단으로 이어진다. 오미자가 말하지 않은 것은 트로피가 아니라 누룽지에게 밥을 주러 나간 일, 그리고 주방을 비웠다는 작은 두려움이었다.",
     suspect: "oh",
     stamp: "소거",
     kind: "contradiction",
@@ -944,7 +984,7 @@ const LINK_RULES = [
     id: "M3",
     required: ["E18", "E15"],
     title: "M3 동기와 기회는 다르다",
-    body: "한가람에게는 트로피를 싫어할 이유가 있었지만, 사진 세 장이 범행 창 전체의 부재를 보여 준다.",
+    body: "한가람에게는 트로피를 싫어할 이유가 있었지만, 사진 세 장이 범행 창 전체의 부재를 보여 준다. 오래된 서운함은 동기가 될 수 있어도, 그 순간의 발걸음까지 대신 만들지는 못한다.",
     suspect: "han",
     stamp: "소거",
     kind: "contradiction",
@@ -982,7 +1022,7 @@ const LINK_RULES = [
     id: "M4",
     required: ["E23", "E03", "E02"],
     title: "M4 파편 체인",
-    body: "금색 조각은 13:05에 이미 발견됐다. 트로피는 사라지기 전에 부러졌고, 점심 무렵 트로피를 옮긴 사람은 일정표 속 서다민뿐이다.",
+    body: "금색 조각은 13:05에 이미 발견됐다. 트로피는 사라지기 전에 부러졌고, 점심 무렵 트로피를 옮긴 사람은 일정표 속 서다민뿐이다. 사건은 절도가 아니라 감춰진 실수에서 시작된다.",
     suspect: "seo",
     stamp: "파손 은폐",
     kind: "core",
@@ -992,7 +1032,7 @@ const LINK_RULES = [
     id: "M5",
     required: ["E24", "E04", "E10"],
     title: "M5 방울 체인",
-    body: "정전 중 들린 딸랑 소리는 방울 달린 사무실 열쇠와 이어진다. 열쇠함은 고장이라 사무실 출입자가 사용할 수 있었다.",
+    body: "정전 중 들린 딸랑 소리는 방울 달린 사무실 열쇠와 이어진다. 열쇠함은 고장이라 사무실 출입자가 사용할 수 있었다. 어둠 속에서 가장 크게 남은 것은 발자국이 아니라 작은 소리였다.",
     suspect: "seo",
     stamp: "핵심 근거",
     kind: "core",
@@ -1002,7 +1042,7 @@ const LINK_RULES = [
     id: "T3",
     required: ["E07", "E09", "E17"],
     title: "접착제 사용 흔적",
-    body: "비품창고의 접착제는 12개에서 11개가 되었고, 서다민의 손에는 투명 막이 굳어 있다. 인수증의 행정 확인도 서다민이다.",
+    body: "비품창고의 접착제는 12개에서 11개가 되었고, 서다민의 손에는 투명 막이 굳어 있다. 인수증의 행정 확인도 서다민이다. 18:30 메모는 되돌려 놓을 시간을 붙잡아 두려던 약속처럼 읽힌다.",
     suspect: "seo",
     stamp: "핵심 근거",
     kind: "core",
@@ -1106,44 +1146,84 @@ const QUESTIONS = {
 
 const PRESENT_RESPONSES = {
   oh: {
+    E05: "발자국이 주방문에서 뒷문으로 난 건 맞아요. 진열장 쪽으로 꺾이지 않았다는 걸 보면, 제가 숨긴 건 다른 일이었다는 걸 알 거예요.",
+    E06: "두 번째 사람이 옆문으로 나갔다면 저는 아니에요. 저는 뒷문 밖 화단으로만 갔다가 바로 돌아왔어요.",
+    E20: "장갑은 제 것이 맞아요. 정전이 난 게 제 탓처럼 보여서 겁이 났지만, 트로피를 만진 적은 없어요.",
     E22: "…맞아요. 15시 8분쯤 누룽지 밥을 주러 잠깐 나갔어요. 주방을 비운 걸 들키면 혼날까 봐 처음엔 말하지 않았어요.",
     E21: "그 그릇은 제가 둔 거예요. 진열장 근처엔 가지도 않았어요.",
     E19: "휴대폰 사진은 누룽지예요. 몰래 챙긴 건 트로피가 아니라 길고양이 밥으로 줄 멸치였어요.",
+    E14: "그 시간에 박솔 씨가 배전반 앞에 있었다면, 정전 자체를 저 혼자 꾸민 것처럼 몰아가긴 어렵겠네요.",
   },
   han: {
+    E02: "15시 리허설은 제 담당이라 운동장을 비울 수 없었어요. 일정표를 보면 그 시간이 왜 중요한지 보일 겁니다.",
+    E07: "창고는 공예 담당인 제가 자주 쓰지만, 색종이 상자를 뒤진 사람까지 제가 본 건 아니에요.",
     E17: "맞아요. 접착제는 제가 입고했지만 행정 확인 사인은 서다민 선생님이 했어요.",
     E18: "사진 시각을 보면 제가 운동장을 떠날 틈이 없었다는 걸 알 수 있어요.",
     E15: "건의서는 제 것이 맞아요. 한 모둠만 기쁜 상보다 모두가 받는 상을 만들고 싶었어요.",
+    E16: "20년 전 사진은 아직도 불편해요. 그래서 상을 싫어하는 건 맞지만, 같은 상처를 학생들에게 반복시키고 싶지 않았던 거예요.",
+    E22: "간식이 늦어져서 주방에 사람을 보낸 건 맞아요. 그 공백은 제 알리바이를 깨는 게 아니라 오히려 운동장에 있었다는 증언입니다.",
   },
   park: {
+    E04: "자물쇠에 기름칠한 건 내가 한 일이오. 하지만 내 만능키에는 방울이 없소. 그 차이를 놓치지 마시오.",
+    E11: "내 꾸러미를 보시오. 가죽끈이지, 방울끈이 아니오. 소리 나는 열쇠라면 사무실 열쇠함 쪽이오.",
+    E12: "폐기 목록을 보고 화가 난 건 사실이오. 그래도 지키려는 사람이 망가뜨리겠소?",
     E14: "그 시간에 나는 배전반 앞에 있었소. 기사 양반이 떠날 때까지 계속 봤을 거요.",
     E13: "그 진열대는 숨기려 만든 게 아니오. 리모델링 뒤에도 트로피를 지키고 싶어서 만든 선물이오.",
     E23: "그 조각은 점심 직후 복도에서 주웠소. 반짝이 장식인 줄 알고 분실물함에 넣었지.",
+    E24: "15시 13분 직후라면 나는 이미 뒤뜰 쪽으로 붙잡혀 있었소. 방울 소리와 내 열쇠를 한데 묶으면 틀린 길이오.",
   },
   seo: {
     E02: "입소식 트로피 운반은 제가 맡았어요. 일정표에도 그렇게 되어 있죠.",
+    E03: "15시 03분엔 멀쩡해 보였다는 말이… 그러니까, 겉으로는 그렇게 보였을 거예요.",
+    E07: "비품창고는 확인하러 갔어요. 색종이 상자는… 입고 수량을 보느라 만졌을 수도 있어요.",
     E17: "행정 확인 사인은 제 것이 맞아요. 비품 위치도 확인했어요.",
     E09: "아까 풀을 좀 만졌나 봐요… 정확히는 잘 모르겠어요.",
+    E10: "사무실 열쇠함이 고장 난 건 알고 있었어요. 그래서 더 조심했어야 했는데요.",
+    E23: "13시 05분 조각이요? 그게 트로피 조각이었다면… 그때 이미 문제가 생겼다는 뜻이네요.",
     E24: "방울 소리요? 사무실 열쇠에 방울이 달린 건 알고 있어요.",
     E08: "18:30은… 꼭 잊지 말아야 할 일이 있었어요.",
   },
 };
 
+function getPresentationResponse(suspectId, evidenceId) {
+  const directResponse = PRESENT_RESPONSES[suspectId]?.[evidenceId];
+  if (directResponse) return directResponse;
+
+  const suspect = SUSPECTS[suspectId];
+  const evidence = EVIDENCE[evidenceId];
+  const primaryTag = evidence?.tags?.[0];
+  if (!suspect || !evidence) return "그 증거를 다시 확인할 필요가 있습니다.";
+
+  if (primaryTag === "시간") {
+    return `${suspect.name}은(는) ${evidence.title}의 시각을 듣고 자기 알리바이의 빈칸부터 다시 확인해 달라고 합니다.`;
+  }
+  if (primaryTag === "장소") {
+    return `${suspect.name}은(는) ${evidence.place || evidence.title}의 동선이 진열장으로 이어지는지부터 봐야 한다고 말합니다.`;
+  }
+  if (primaryTag === "물건") {
+    return `${suspect.name}은(는) 물건의 주인보다 그 물건이 어느 시간에 어디 있었는지가 더 중요하다고 반응합니다.`;
+  }
+  if (primaryTag === "문서") {
+    return `${suspect.name}은(는) 문서의 사인과 기록 순서를 대조하면 말이 달라질 수 있다고 조심스럽게 답합니다.`;
+  }
+  return `${suspect.name}은(는) 이 단서만으로는 결론을 내릴 수 없지만, 다른 파일과 이어 보면 의미가 달라진다고 말합니다.`;
+}
+
 const HINTS = [
   {
     cost: 0,
     title: "방법 힌트",
-    body: "로비를 지나간 사람은 두 명입니다. 발자국이 향한 문과 목격된 사람이 나간 문이 같은지 보세요.",
+    body: "정전 속 움직임을 한 사람의 직선 동선으로 합치지 말고, 문이 갈라지는 순간을 따로 그려 보세요.",
   },
   {
     cost: 1,
     title: "범위 힌트",
-    body: "열쇠 두 개의 '끈'이 어떻게 다른지(E04), 그리고 정전 중에 들린 소리(E24)를 나란히 놓아 보세요.",
+    body: "소리, 열쇠의 외형, 그 열쇠를 꺼낼 수 있는 공간을 한 질문으로 묶으면 보드가 반응할 수 있습니다.",
   },
   {
     cost: 2,
     title: "연결 힌트",
-    body: "금색 조각이 발견된 시각(E23), CCTV 기록(E03), 일정표의 운반 담당(E02)을 한 줄로 이어 보세요. 부러진 건 언제일까요?",
+    body: "결정적인 연결은 '사라진 시각'보다 앞선 손상과, 그것을 되돌려 놓으려던 사람의 부담을 시간순으로 세울 때 가까워집니다.",
   },
 ];
 
@@ -1522,12 +1602,13 @@ function App() {
         solvedLinks,
         eliminated,
         collected,
+        recentEvidenceIds: shouldUnlockDecision ? DECISION_EVIDENCE : [],
         decisionUnlocked: prev.decisionUnlocked || shouldUnlockDecision,
         motiveModal: motiveReady || prev.motiveModal,
         toast: {
           type: "success",
           text: shouldUnlockDecision
-            ? "소거형 모순 2개를 찾았습니다. 결정 증거 E23, E24가 도착했습니다."
+            ? "결정 증거 E23, E24가 열렸습니다. 수첩 맨 위의 새 타임라인을 확인하세요."
             : `${rule.title} 발견!`,
         },
       };
@@ -1553,9 +1634,7 @@ function App() {
   };
 
   const presentEvidence = (suspectId, evidenceId) => {
-    const response =
-      PRESENT_RESPONSES[suspectId]?.[evidenceId] ||
-      `${SUSPECTS[suspectId].name}은(는) 이 증거에 대해 새로 말할 내용이 없다고 합니다.`;
+    const response = getPresentationResponse(suspectId, evidenceId);
     setGame((prev) => ({
       ...prev,
       presentedEvidence: { ...prev.presentedEvidence, [`${suspectId}:${evidenceId}`]: true },
@@ -2084,9 +2163,65 @@ function MapView({ game, collectLocation, advanceRound, summary }) {
   );
 }
 
+function ClueTracePanel({ cards }) {
+  if (!cards.length) return null;
+
+  return (
+    <article className="recent-clue-trace" aria-live="polite">
+      <div className="recent-clue-trace__head">
+        <span>NEW TRACE</span>
+        <strong>방금 열린 단서를 동선·타임라인으로 먼저 확인하세요</strong>
+      </div>
+      <div className="recent-clue-trace__line">
+        {cards.map((card) => {
+          const visual = card.visualEvidence;
+          const timelineEvents = visual?.events || card.cctvLog || card.schedule || [];
+          const routeNodes = visual?.nodes || (card.floorEvidence ? [card.floorEvidence.route.from, "진열장", card.floorEvidence.route.to] : []);
+          const traceMode = timelineEvents.length ? "timeline" : routeNodes.length ? "route" : "note";
+          const clueText = card.body || visual?.summary || card.title;
+          const clippedText = clueText.length > 116 ? `${clueText.slice(0, 116)}...` : clueText;
+
+          return (
+            <div key={card.id} className={`trace-card ${traceMode}`}>
+              <div className="trace-card__meta">
+                <span>{card.id}</span>
+                <strong>{card.title}</strong>
+                <small>{card.place || "수첩"}</small>
+              </div>
+              {traceMode === "timeline" ? (
+                <div className="trace-mini-timeline">
+                  {timelineEvents.slice(0, 3).map((event) => (
+                    <span key={`${card.id}-${event.time}-${event.title}`}>
+                      <time>{event.time}</time>
+                      <b>{event.title}</b>
+                    </span>
+                  ))}
+                </div>
+              ) : traceMode === "route" ? (
+                <div className="trace-mini-route">
+                  {routeNodes.slice(0, 5).map((node, index) => (
+                    <span key={`${card.id}-${node}-${index}`}>{node}</span>
+                  ))}
+                </div>
+              ) : (
+                <div className="trace-mini-note">
+                  <span>{card.tags[0]}</span>
+                  <b>{visual?.label || "파일 기록"}</b>
+                </div>
+              )}
+              <p>{clippedText}</p>
+            </div>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
+
 function EvidencePanel({ cards, priorityIds = [] }) {
   const [filter, setFilter] = useState("전체");
   const filters = ["전체", ...Object.keys(TAG_COLORS)];
+  const priorityCards = priorityIds.map((id) => CARD_INDEX[id]).filter(Boolean);
   const orderedCards = prioritizeCards(cards, priorityIds);
   const filtered = filter === "전체" ? orderedCards : orderedCards.filter((card) => card.tags.includes(filter));
 
@@ -2098,6 +2233,7 @@ function EvidencePanel({ cards, priorityIds = [] }) {
           <h2>수집한 증거와 진술</h2>
         </div>
       </div>
+      {priorityCards.length > 0 && <ClueTracePanel cards={priorityCards} />}
       <div className="filter-row">
         {filters.map((tag) => (
           <button
@@ -2158,6 +2294,8 @@ function SuspectsPanel({ game, requestConsensus, presentEvidence }) {
         </div>
         <p className="profile-copy">{suspect.intro}</p>
         <blockquote>{suspect.statement}</blockquote>
+        <SuspectAlibi suspect={suspect} />
+        <RelationshipWeb suspect={suspect} />
 
         <div className="interrogation-grid">
           <div className="question-box">
@@ -2830,6 +2968,34 @@ function CctvEvidence({ events, gap }) {
   );
 }
 
+function SuspectAlibi({ suspect, compact = false }) {
+  return (
+    <div className={`suspect-alibi ${compact ? "compact" : ""}`}>
+      <span>시간 알리바이</span>
+      <strong>{suspect.alibi.time} · {suspect.alibi.place}</strong>
+      <p>{suspect.alibi.claim}</p>
+      <small>{suspect.alibi.weakPoint}</small>
+    </div>
+  );
+}
+
+function RelationshipWeb({ suspect, compact = false }) {
+  return (
+    <div className={`relationship-web ${compact ? "compact" : ""}`} aria-label={`${suspect.name} 갈등 관계`}>
+      <span>갈등 관계</span>
+      <div>
+        {suspect.conflicts.map((conflict) => (
+          <article key={`${suspect.id}-${conflict.with}-${conflict.label}`}>
+            <strong>{conflict.with}</strong>
+            <em>{conflict.label}</em>
+            <small>{conflict.detail}</small>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SuspectBrief({ suspect }) {
   return (
     <article className="suspect-brief" style={{ "--suspect": suspect.accent }}>
@@ -2849,6 +3015,8 @@ function SuspectBrief({ suspect }) {
         <span>1차 진술 기록</span>
         <p>{suspect.statement}</p>
       </div>
+      <SuspectAlibi suspect={suspect} compact />
+      <RelationshipWeb suspect={suspect} compact />
       <div className="suspect-brief__chips" aria-label="진술 스캔 포인트">
         <span>역할</span>
         <strong>{suspect.intro}</strong>
@@ -3431,6 +3599,140 @@ function GlobalStyles() {
       .evidence-card h3 { margin: 14px 0 4px; font-size: 20px; }
       .evidence-card small { color: rgba(43,37,32,.6); font-weight: 800; }
       .evidence-card p { margin: 10px 0 0; line-height: 1.65; }
+
+      .recent-clue-trace {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 14px;
+        border: 1px solid rgba(47,93,80,.18);
+        border-left: 5px solid var(--green);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(47,93,80,.1), rgba(255,250,240,.82)),
+          rgba(245,239,225,.78);
+      }
+
+      .recent-clue-trace__head {
+        display: grid;
+        gap: 6px;
+      }
+
+      .recent-clue-trace__head span,
+      .trace-card__meta span,
+      .trace-mini-note span {
+        width: fit-content;
+        padding: 4px 7px;
+        border: 1px solid rgba(47,93,80,.18);
+        border-radius: 5px;
+        color: var(--green-deep);
+        background: rgba(47,93,80,.08);
+        font-size: 11px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .recent-clue-trace__head strong {
+        color: #171512;
+        font-size: 17px;
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+
+      .recent-clue-trace__line {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 10px;
+      }
+
+      .trace-card {
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid rgba(43,37,32,.12);
+        border-radius: 7px;
+        background: rgba(255,250,240,.78);
+      }
+
+      .trace-card.timeline {
+        border-color: rgba(58,110,165,.22);
+      }
+
+      .trace-card.route {
+        border-color: rgba(62,124,89,.22);
+      }
+
+      .trace-card__meta {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 5px 8px;
+        align-items: start;
+      }
+
+      .trace-card__meta strong {
+        color: #171512;
+        font-size: 15px;
+        line-height: 1.25;
+        word-break: keep-all;
+      }
+
+      .trace-card__meta small {
+        grid-column: 2;
+        color: rgba(43,37,32,.56);
+        font-weight: 900;
+      }
+
+      .trace-mini-timeline,
+      .trace-mini-route,
+      .trace-mini-note {
+        display: grid;
+        gap: 7px;
+        padding: 9px;
+        border-radius: 7px;
+        background:
+          linear-gradient(90deg, rgba(47,93,80,.08) 1px, transparent 1px) 0 0 / 16px 16px,
+          rgba(236,222,195,.56);
+      }
+
+      .trace-mini-timeline span,
+      .trace-mini-route span,
+      .trace-mini-note b {
+        display: grid;
+        gap: 3px;
+        padding: 7px 8px;
+        border: 1px solid rgba(43,37,32,.1);
+        border-radius: 6px;
+        background: rgba(255,250,240,.78);
+        color: #2f2a22;
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1.3;
+        word-break: keep-all;
+      }
+
+      .trace-mini-timeline time {
+        color: var(--red);
+        font: 900 11px/1 "D2Coding", Consolas, monospace;
+      }
+
+      .trace-mini-route {
+        grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      }
+
+      .trace-mini-route span:last-child {
+        border-color: rgba(201,162,39,.32);
+        background: rgba(255,245,214,.84);
+      }
+
+      .trace-card p {
+        margin: 0;
+        color: #3f372d;
+        font-size: 14px;
+        font-weight: 750;
+        line-height: 1.58;
+        word-break: keep-all;
+      }
 
       .suspect-stage {
         display: grid;
@@ -6328,6 +6630,95 @@ function GlobalStyles() {
         font-weight: 800;
         line-height: 1.62;
         word-break: keep-all;
+      }
+
+      .suspect-alibi,
+      .relationship-web {
+        display: grid;
+        gap: 9px;
+        padding: 12px;
+        border: 1px solid rgba(47,93,80,.14);
+        border-radius: 7px;
+        background: rgba(255,250,240,.58);
+      }
+
+      .suspect-alibi > span,
+      .relationship-web > span {
+        width: fit-content;
+        padding: 4px 7px;
+        border: 1px solid rgba(47,93,80,.18);
+        border-radius: 5px;
+        color: var(--green-deep);
+        background: rgba(47,93,80,.08);
+        font-size: 11px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .suspect-alibi strong {
+        color: #171512;
+        font-size: 15px;
+        line-height: 1.3;
+        word-break: keep-all;
+      }
+
+      .suspect-alibi p,
+      .suspect-alibi small,
+      .relationship-web small {
+        margin: 0;
+        color: #544a3d;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.5;
+        word-break: keep-all;
+      }
+
+      .suspect-alibi small {
+        color: #7a6040;
+      }
+
+      .relationship-web > div {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 8px;
+      }
+
+      .relationship-web article {
+        display: grid;
+        gap: 5px;
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid rgba(43,37,32,.1);
+        border-radius: 6px;
+        background: rgba(245,239,225,.72);
+      }
+
+      .relationship-web strong {
+        color: #171512;
+        font-size: 14px;
+        line-height: 1.25;
+        word-break: keep-all;
+      }
+
+      .relationship-web em {
+        width: fit-content;
+        padding: 3px 7px;
+        border-radius: 999px;
+        color: #fffaf0;
+        background: var(--red);
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .suspect-alibi.compact,
+      .relationship-web.compact {
+        padding: 10px;
+      }
+
+      .relationship-web.compact > div {
+        grid-template-columns: 1fr;
       }
 
       .suspect-brief__chips {

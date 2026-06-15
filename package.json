@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "verify:board-feedback": "node scripts/verify-board-feedback.mjs",
+    "verify:story-enrichment": "node scripts/verify-story-enrichment.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
