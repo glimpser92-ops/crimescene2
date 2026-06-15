@@ -330,14 +330,14 @@ const EVIDENCE = {
         },
         {
           label: "물건",
-          title: "분홍 고무장갑 왼짝",
+          title: "분홍 고무장갑 왼쪽",
           detail: "발자국 옆에서 발견",
           tone: "glove",
         },
       ],
     },
     body:
-      "흰 가루(전분 추정) 발자국이 주방 쪽 문에서 뒷문으로 곧장 이어짐. 발자국은 진열장에서 1.5m 이상 떨어져 지나감. 발자국 옆에 분홍 고무장갑 왼짝 1개.",
+      "흰 가루(전분 추정) 발자국이 주방 쪽 문에서 뒷문으로 곧장 이어짐. 발자국은 진열장에서 1.5m 이상 떨어져 지나감. 발자국 옆에 분홍 고무장갑 왼쪽 1개.",
   },
   E06: {
     id: "E06",
@@ -457,7 +457,7 @@ const EVIDENCE = {
     tags: ["물건", "시간"],
     place: "주방",
     body:
-      "분홍 고무장갑이 오른짝만 걸려 있음. 빙수기와 온수기가 같은 멀티탭에 꽂혀 있고, 차단기 옆 메모 — \"주방 회로 또 과부하 주의 — 박솔\". 어제도 같은 조합으로 한 번 내려간 적이 있다고 함.",
+      "분홍 고무장갑이 오른쪽만 걸려 있음. 빙수기와 온수기가 같은 멀티탭에 꽂혀 있고, 차단기 옆 메모 — \"주방 회로 또 과부하 주의 — 박솔\". 어제도 같은 조합으로 한 번 내려간 적이 있다고 함.",
   },
   E21: {
     id: "E21",
@@ -720,14 +720,14 @@ const EVIDENCE_VISUALS = {
     label: "주방 회로",
     summary: "분홍 장갑, 같은 멀티탭, 과부하 메모를 회로 보드처럼 정리합니다.",
     items: [
-      { label: "장갑", value: "오른짝만", detail: "왼짝은 로비에서 발견" },
+      { label: "장갑", value: "오른쪽만", detail: "왼쪽은 로비에서 발견" },
       { label: "멀티탭", value: "빙수기+온수기", detail: "같은 콘센트" },
       { label: "메모", value: "과부하 주의", detail: "박솔 메모" },
       { label: "전력", value: "어제도 내려감", detail: "반복 이력" },
     ],
     points: [
       { label: "정전", title: "주방 회로 맥락", detail: "우연과 조작 가능성을 함께 열어 둠" },
-      { label: "장갑", title: "왼짝 누락", detail: "로비 바닥 단서와 대조" },
+      { label: "장갑", title: "왼쪽 누락", detail: "로비 바닥 단서와 대조" },
     ],
   },
   E21: {
@@ -825,8 +825,8 @@ const LOCATIONS = [
     name: "사무실",
     short: "열쇠함",
     icon: KeyRound,
-    x: 57,
-    y: 48,
+    x: 54,
+    y: 47,
     round: 1,
     evidence: ["E10"],
     note: "방울 열쇠와 금색 가루 묻은 천",
@@ -1200,6 +1200,7 @@ function createInitialState() {
     round: 1,
     activeTab: "map",
     collected: [],
+    recentEvidenceIds: [],
     visited: [],
     selectedCards: [],
     boardFeedback: null,
@@ -1241,6 +1242,14 @@ function hasAll(set, ids) {
 
 function sortByCardOrder(ids) {
   return [...ids].sort((a, b) => a.localeCompare(b, "ko"));
+}
+
+function prioritizeCards(cards, priorityIds) {
+  const priority = new Set(priorityIds);
+  return [
+    ...priorityIds.map((id) => cards.find((card) => card.id === id)).filter(Boolean),
+    ...cards.filter((card) => !priority.has(card.id)),
+  ];
 }
 
 function uniqueList(list) {
@@ -1394,6 +1403,7 @@ function App() {
       ...prev,
       phase: "briefing",
       collected: uniqueAdd(prev.collected, [...COMMON_EVIDENCE, ...STATEMENT_IDS]),
+      recentEvidenceIds: [],
       toast: { type: "success", text: "공통 증거 6개와 1차 진술 4개가 수첩에 들어왔습니다." },
     }));
   };
@@ -1415,11 +1425,13 @@ function App() {
       return;
     }
     setGame((prev) => {
+      const newEvidenceIds = location.evidence.filter((id) => !prev.collected.includes(id));
       const collected = uniqueAdd(prev.collected, location.evidence);
       return {
         ...prev,
         activeTab: "evidence",
         collected,
+        recentEvidenceIds: newEvidenceIds,
         visited: uniqueAdd(prev.visited, [location.id]),
         toast: { type: "success", text: `${location.name}에서 증거 ${location.evidence.join(", ")}를 확보했습니다.` },
         motiveModal: prev.insights.includes("M4") && collected.includes("E08") && !prev.motiveSolved,
@@ -1893,7 +1905,7 @@ function InvestigationHub({
       {game.activeTab === "map" && (
         <MapView game={game} collectLocation={collectLocation} advanceRound={advanceRound} summary={investigationSummary} />
       )}
-      {game.activeTab === "evidence" && <EvidencePanel cards={evidenceCards} />}
+      {game.activeTab === "evidence" && <EvidencePanel cards={evidenceCards} priorityIds={game.recentEvidenceIds} />}
       {game.activeTab === "suspects" && (
         <SuspectsPanel
           game={game}
@@ -2040,7 +2052,7 @@ function MapView({ game, collectLocation, advanceRound, summary }) {
           <path d="M49 82 C58 78, 63 73, 67 70" />
         </svg>
         <div className="map-building main">본관 로비<br /><span>진열장</span></div>
-        <div className="map-building annex">별관<br /><span>공예실 · 강당</span></div>
+        <div className="map-building annex"><strong>별관</strong><span>공예실 · 강당</span></div>
         {summary.locationStates.map((item) => {
           const { location } = item;
           const Icon = location.icon;
@@ -2072,10 +2084,11 @@ function MapView({ game, collectLocation, advanceRound, summary }) {
   );
 }
 
-function EvidencePanel({ cards }) {
+function EvidencePanel({ cards, priorityIds = [] }) {
   const [filter, setFilter] = useState("전체");
   const filters = ["전체", ...Object.keys(TAG_COLORS)];
-  const filtered = filter === "전체" ? cards : cards.filter((card) => card.tags.includes(filter));
+  const orderedCards = prioritizeCards(cards, priorityIds);
+  const filtered = filter === "전체" ? orderedCards : orderedCards.filter((card) => card.tags.includes(filter));
 
   return (
     <section className="panel-section">
@@ -2698,7 +2711,7 @@ function FloorEvidence({ floor }) {
               <i key={index} />
             ))}
           </div>
-          <div className="glove-marker">왼짝 장갑</div>
+          <div className="glove-marker">왼쪽 장갑</div>
         </div>
         <div className="floor-summary">
           <span>로비 동선</span>
@@ -3291,6 +3304,7 @@ function GlobalStyles() {
       }
       .map-building {
         position: absolute;
+        z-index: 1;
         display: grid;
         place-items: center;
         text-align: center;
@@ -3299,12 +3313,33 @@ function GlobalStyles() {
         border: 3px solid rgba(47,93,80,.55);
         border-radius: 8px;
         background: rgba(245,239,225,.78);
+        pointer-events: none;
       }
-      .map-building span { font-size: 12px; font-weight: 700; }
+      .map-building strong {
+        display: block;
+        line-height: 1.1;
+      }
+      .map-building span {
+        display: block;
+        margin-top: 0;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
       .map-building.main { left: 38%; top: 36%; width: 22%; height: 16%; }
-      .map-building.annex { left: 62%; top: 62%; width: 22%; height: 14%; }
+      .map-building.annex {
+        left: 58%;
+        top: 53.7%;
+        width: 21%;
+        height: 15%;
+        align-content: start;
+        justify-items: start;
+        padding: 12px 13px;
+        text-align: left;
+      }
       .map-node {
         position: absolute;
+        z-index: 2;
         width: 152px;
         min-height: 84px;
         transform: translate(-50%, -50%);
@@ -5406,8 +5441,8 @@ function GlobalStyles() {
 
       .glove-marker {
         position: absolute;
-        left: 48px;
-        bottom: 23px;
+        left: 18px;
+        bottom: 10px;
         z-index: 2;
         padding: 6px 9px;
         border: 1px solid rgba(181,84,106,.26);
@@ -6736,21 +6771,22 @@ function GlobalStyles() {
 
       .map-node.next {
         border-color: var(--gold-bright);
-        transform: translate(-50%, -50%) scale(1.04);
+        transform: translate(-50%, -50%);
         box-shadow: 0 22px 34px rgba(43,37,32,.22), 0 0 0 4px rgba(227,181,5,.18);
       }
 
       .map-node.next:hover {
-        transform: translate(-50%, -50%) scale(1.04);
+        transform: translate(-50%, -50%);
       }
 
       .map-node.next::before {
         content: "";
         position: absolute;
-        inset: -8px;
+        inset: -4px;
         z-index: -1;
         border: 1px solid rgba(227,181,5,.42);
         border-radius: 12px;
+        pointer-events: none;
       }
 
       .map-node.locked::after {
@@ -7033,7 +7069,8 @@ function GlobalStyles() {
         }
 
         .glove-marker {
-          left: 24px;
+          left: 14px;
+          bottom: 9px;
         }
 
         .schedule-evidence {
